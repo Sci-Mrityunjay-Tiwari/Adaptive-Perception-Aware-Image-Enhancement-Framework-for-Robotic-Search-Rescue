@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+
+<sdf version="1.6">
+
+  <world name="sar_clear">
+
+    <!-- Global light source -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Ground plane -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Structured SAR environment -->
+    <include>
+      <uri>model://sar_scene</uri>
+    </include>
+
+  </world>
+
+</sdf>

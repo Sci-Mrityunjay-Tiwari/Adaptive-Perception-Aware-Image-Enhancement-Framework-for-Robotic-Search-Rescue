@@ -1,0 +1,34 @@
+# ROS 2 / colcon generated files
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# ROS generated / runtime files
+*.bag
+*.db3
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# MATLAB / temporary files
+*.asv

@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="sar_lowlight">
+
+    <scene>
+      <ambient>0.05 0.05 0.05 1</ambient>
+      <background>0 0 0 1</background>
+    </scene>
+
+    <!-- Low-light directional source -->
+    <light name="dim_sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.1 0.1 0.1 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.5 0.5 -1</direction>
+    </light>
+
+    <!-- Ground plane -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Common structured SAR environment -->
+    <include>
+      <uri>model://sar_scene</uri>
+    </include>
+
+  </world>
+</sdf>

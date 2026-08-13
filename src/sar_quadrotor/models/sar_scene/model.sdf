@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+
+<sdf version="1.6">
+
+  <model name="sar_scene">
+
+    <!-- ========================= -->
+    <!-- BUILDING 1                -->
+    <!-- ========================= -->
+
+    <link name="building_1">
+
+      <pose>9 3 1.5 0 0 0</pose>
+
+      <visual name="building_1_visual">
+
+        <geometry>
+          <box>
+            <size>3 3 3</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.65 0.65 0.65 1</ambient>
+          <diffuse>0.65 0.65 0.65 1</diffuse>
+        </material>
+
+      </visual>
+
+      <collision name="building_1_collision">
+
+        <geometry>
+          <box>
+            <size>4 4 4</size>
+          </box>
+        </geometry>
+
+      </collision>
+
+    </link>
+
+
+    <!-- ========================= -->
+    <!-- BUILDING 2                -->
+    <!-- ========================= -->
+
+    <link name="building_2">
+
+      <pose>12 -4 1.5 0 0 0</pose>
+
+      <visual name="building_2_visual">
+
+        <geometry>
+          <box>
+            <size>3 3 3</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.35 0.45 0.55 1</ambient>
+          <diffuse>0.35 0.45 0.55 1</diffuse>
+        </material>
+
+      </visual>
+
+      <collision name="building_2_collision">
+
+        <geometry>
+          <box>
+            <size>3 3 3</size>
+          </box>
+        </geometry>
+
+      </collision>
+
+    </link>
+
+
+    <!-- ========================= -->
+    <!-- BUILDING 3                -->
+    <!-- ========================= -->
+
+    <link name="building_3">
+
+      <pose>15 5 2.5 0 0 0</pose>
+
+      <visual name="building_3_visual">
+
+        <geometry>
+          <box>
+            <size>3 3 5</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.55 0.35 0.30 1</ambient>
+          <diffuse>0.55 0.35 0.30 1</diffuse>
+        </material>
+
+      </visual>
+
+      <collision name="building_3_collision">
+
+        <geometry>
+          <box>
+            <size>3 3 5</size>
+          </box>
+        </geometry>
+
+      </collision>
+
+    </link>
+
+
+    <!-- ========================= -->
+    <!-- SMALL STRUCTURE / TARGET  -->
+    <!-- ========================= -->
+
+    <link name="target_object">
+
+      <pose>6 -3 0.5 0 0 0</pose>
+
+      <visual name="target_visual">
+
+        <geometry>
+          <box>
+            <size>1 1 1</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.75 0.15 0.15 1</ambient>
+          <diffuse>0.75 0.15 0.15 1</diffuse>
+        </material>
+
+      </visual>
+
+      <collision name="target_collision">
+
+        <geometry>
+          <box>
+            <size>1 1 1</size>
+          </box>
+        </geometry>
+
+      </collision>
+
+    </link>
+
+
+    <!-- ========================= -->
+    <!-- VERTICAL POLE 1           -->
+    <!-- ========================= -->
+
+    <link name="pole_1">
+
+      <pose>9 3 1.5 0 0 0</pose>
+
+      <visual name="pole_1_visual">
+
+        <geometry>
+          <cylinder>
+            <radius>0.2</radius>
+            <length>3</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+
+      </visual>
+
+      <collision name="pole_1_collision">
+
+        <geometry>
+          <cylinder>
+            <radius>0.2</radius>
+            <length>3</length>
+          </cylinder>
+        </geometry>
+
+      </collision>
+
+    </link>
+
+
+    <!-- ========================= -->
+    <!-- VERTICAL POLE 2           -->
+    <!-- ========================= -->
+
+    <link name="pole_2">
+
+      <pose>13 2 2 0 0 0</pose>
+
+      <visual name="pole_2_visual">
+
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>4</length>
+          </cylinder>
+        </geometry>
+
+        <material>
+          <ambient>0.2 0.2 0.2 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material>
+
+      </visual>
+
+      <collision name="pole_2_collision">
+
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>4</length>
+          </cylinder>
+        </geometry>
+
+      </collision>
+
+    </link>
+
+  </model>
+
+</sdf>
