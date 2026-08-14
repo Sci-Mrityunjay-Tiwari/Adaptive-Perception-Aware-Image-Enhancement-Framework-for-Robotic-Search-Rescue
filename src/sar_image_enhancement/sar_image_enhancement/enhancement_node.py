@@ -114,7 +114,7 @@ class AdaptiveEnhancementNode(Node):
         elif mu < 80:
             return 'LOW_LIGHT'
 
-        elif Davg > 110 and sigma < 50:
+        elif Davg > 110 and sigma < 50 and lap_var < 50 and entropy < 1.5:
             return 'FOG'
 
         else:
