@@ -28,6 +28,26 @@ class AdaptiveEnhancementNode(Node):
 
         # Automatic degradation assessment
         self.forced_state = None
+        # Degradation-assessment calibration
+        self.mu_reference = self.declare_parameter(
+            'mu_reference',
+            147.1892
+        ).value
+
+        self.entropy_reference = self.declare_parameter(
+            'entropy_reference',
+            1.8200
+        ).value
+
+        self.low_light_threshold = self.declare_parameter(
+            'low_light_threshold',
+            0.5
+        ).value
+
+        self.fog_threshold = self.declare_parameter(
+            'fog_threshold',
+            0.8
+        ).value
 
         self.get_logger().info(
             "Adaptive Enhancement Node Started"
@@ -107,79 +127,105 @@ class AdaptiveEnhancementNode(Node):
             f"Entropy={entropy:.4f}"
         )
 
-        # Existing classifier -- unchanged for now
-        if mu < 80 and Davg > 110:
-            return 'FOG_LOW_LIGHT'
+        # Normalize illumination and entropy against the
+        # calibrated clear-scene reference.
+        mu_norm = mu / self.mu_reference
+        entropy_norm = entropy / self.entropy_reference
 
-        elif mu < 80:
-            return 'LOW_LIGHT'
+        # Independent degradation assessments.
+        low_light_detected = (
+            mu_norm < self.low_light_threshold
+        )
 
-        elif Davg > 110 and sigma < 50 and lap_var < 50 and entropy < 1.5:
-            return 'FOG'
+        fog_detected = (
+            entropy_norm < self.fog_threshold
+        )
+
+        # Combine the independent assessments into
+        # the final environmental state.
+        if fog_detected and low_light_detected:
+            state = 'FOG_LOW_LIGHT'
+
+        elif fog_detected:
+            state = 'FOG'
+
+        elif low_light_detected:
+            state = 'LOW_LIGHT'
 
         else:
-            return 'CLEAR'
+            state = 'CLEAR'
+
+        self.get_logger().info(
+            f"Assessment | "
+            f"mu_norm={mu_norm:.4f} | "
+            f"entropy_norm={entropy_norm:.4f} | "
+            f"low_light={low_light_detected} | "
+            f"fog={fog_detected} | "
+            f"State={state}"
+        )
+
+        return state
 
     def enhance(self, img, state):
 
+        # Work in float space to avoid repeated uint8 clipping.
         out = img.astype(np.float32)
-
-        # Fog-specific enhancement
+        # Preserve clear-scene images without enhancement.
+        if state == 'CLEAR':
+            return out
+        # ---------------------------------------------------------
+        # 1. Fog enhancement
+        # ---------------------------------------------------------
         if state in ['FOG', 'FOG_LOW_LIGHT']:
 
-            out = cv2.convertScaleAbs(
-                out,
-                alpha=1.3,
-                beta=10
-            )
+            # Mild contrast/brightness correction.
+            out = out * 1.15 + 5.0
 
+            # Controlled detail enhancement.
             gray = cv2.cvtColor(
-                out,
+                np.clip(out, 0, 255).astype(np.uint8),
                 cv2.COLOR_BGR2GRAY
             )
 
-            grad = cv2.Laplacian(
+            lap = cv2.Laplacian(
                 gray,
                 cv2.CV_32F
             )
 
-            grad = cv2.convertScaleAbs(grad)
-
-            out = cv2.addWeighted(
-                out,
-                1.0,
-                cv2.cvtColor(
-                    grad,
-                    cv2.COLOR_GRAY2BGR
-                ),
-                0.25,
-                0
+            detail = cv2.cvtColor(
+                lap,
+                cv2.COLOR_GRAY2BGR
             )
 
-        # Low-light enhancement
+            out = out + 0.10 * detail
+
+        # ---------------------------------------------------------
+        # 2. Low-light enhancement
+        # ---------------------------------------------------------
         if state in ['LOW_LIGHT', 'FOG_LOW_LIGHT']:
 
-            hsv = cv2.cvtColor(
-                out.astype(np.uint8),
-                cv2.COLOR_BGR2HSV
+            # Gamma correction brightens dark regions without
+            # forcing the entire histogram across 0-255.
+            gamma = 0.65
+
+            normalized = np.clip(
+                out / 255.0,
+                0.0,
+                1.0
             )
 
-            h, s, v = cv2.split(hsv)
-
-            v = cv2.equalizeHist(v)
-
-            hsv = cv2.merge(
-                (h, s, v)
+            out = (
+                np.power(
+                    normalized,
+                    gamma
+                ) * 255.0
             )
 
-            out = cv2.cvtColor(
-                hsv,
-                cv2.COLOR_HSV2BGR
-            ).astype(np.float32)
-
-        # CLAHE for local contrast
+        # ---------------------------------------------------------
+        # 3. Controlled local contrast enhancement
+        # ---------------------------------------------------------
         lab = cv2.cvtColor(
-            out.astype(np.uint8),
+            np.clip(out, 0, 255).astype(np.uint8),
             cv2.COLOR_BGR2LAB
         )
 
@@ -199,6 +245,15 @@ class AdaptiveEnhancementNode(Node):
         out = cv2.cvtColor(
             lab,
             cv2.COLOR_LAB2BGR
+        ).astype(np.float32)
+
+        # ---------------------------------------------------------
+        # 4. Final safety clipping
+        # ---------------------------------------------------------
+        out = np.clip(
+            out,
+            0,
+            255
         )
 
         return out
@@ -238,6 +293,9 @@ class AdaptiveEnhancementNode(Node):
             enhanced,
             encoding='bgr8'
         )
+
+        # Preserve the original image timestamp and frame information
+        out_msg.header = msg.header
 
         self.pub.publish(out_msg)
 

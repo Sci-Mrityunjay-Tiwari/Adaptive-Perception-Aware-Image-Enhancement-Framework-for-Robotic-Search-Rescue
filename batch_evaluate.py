@@ -3,7 +3,7 @@ import cv2
 import numpy as np
 import csv
 
-DATA_ROOT = os.path.expanduser('~/sar_ws/data')
+DATA_ROOT = os.path.expanduser('~/sar_ws/data_final_v2')
 
 conditions = ['clear', 'fog', 'lowlight', 'fog_lowlight']
 variants = ['raw', 'adaptive']
@@ -34,7 +34,10 @@ for cond in conditions:
             print(f'[WARN] Missing folder: {folder}')
             continue
 
-        files = sorted([f for f in os.listdir(folder) if f.endswith('.png')])
+        files = sorted([
+    f for f in os.listdir(folder)
+    if f.lower().endswith(('.png', '.jpg', '.jpeg'))
+])
 
         if len(files) == 0:
             print(f'[WARN] Empty folder: {folder}')

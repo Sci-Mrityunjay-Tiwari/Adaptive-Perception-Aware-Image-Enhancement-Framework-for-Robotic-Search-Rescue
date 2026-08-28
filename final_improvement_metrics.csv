@@ -1,0 +1,5 @@
+Condition,Edge_Count_Improvement_%,Gradient_Improvement_%,Contrast_Improvement_%
+clear,1.1494,5.0888,0.1813
+fog,1.2574,37.6411,23.1215
+lowlight,,211.6981,143.3128
+fog_lowlight,130.3136,123.6904,58.7010
