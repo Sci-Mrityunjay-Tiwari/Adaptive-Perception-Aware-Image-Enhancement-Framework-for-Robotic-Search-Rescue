@@ -164,7 +164,7 @@ def apply_no_clahe_ablation(image, condition):
 
 # ============================================================
 # Image metrics
-# Same basic image-level metrics used in the manuscript
+# Same basic image-level metrics used in batch_evaluate.py
 # ============================================================
 
 def calculate_edge_count(image):
