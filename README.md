@@ -4,6 +4,8 @@ This repository contains the ROS 2 and Gazebo implementation, simulation environ
 
 The framework performs lightweight degradation assessment and selects a condition-specific enhancement path for CLEAR, FOG, LOW_LIGHT, and FOG_LOW_LIGHT scenes.
 
+**Quick start:** see [REPRODUCE.md](REPRODUCE.md) for the full command sequence and one launch file per condition (`launch/apaef_clear.launch.py`, `apaef_fog`, `apaef_lowlight`, `apaef_fog_lowlight`).
+
 ## Repository Contents
 
 - `data_final_v2/` — final raw and adaptive image data for the four evaluated conditions.
