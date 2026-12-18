@@ -13,10 +13,10 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='mt',
-    maintainer_email='mt@todo.todo',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    maintainer='Mrityunjay Tiwari',
+    maintainer_email='mrityunjay.tiwari.sci@gmail.com',
+    description='Adaptive perception-aware image enhancement (APAEF) for robotic search and rescue',
+    license='Proprietary - All Rights Reserved (see LICENSE)',
     extras_require={
         'test': [
             'pytest',

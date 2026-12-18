@@ -3,9 +3,9 @@
 <package format="3">
   <name>sar_image_enhancement</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="mt@todo.todo">mt</maintainer>
-  <license>TODO: License declaration</license>
+  <description>Adaptive perception-aware image enhancement (APAEF) for robotic search and rescue</description>
+  <maintainer email="mrityunjay.tiwari.sci@gmail.com">Mrityunjay Tiwari</maintainer>
+  <license>Proprietary - All Rights Reserved (see LICENSE)</license>
 
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>

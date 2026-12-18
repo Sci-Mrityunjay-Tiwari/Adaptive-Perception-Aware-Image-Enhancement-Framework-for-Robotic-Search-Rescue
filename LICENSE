@@ -1,0 +1,51 @@
+# PROPRIETARY LICENSE — ALL RIGHTS RESERVED
+
+Copyright © 2026 Mrityunjay Tiwari. All Rights Reserved.
+
+This repository and its contents, including source code, ROS 2 packages, Python scripts, Gazebo world and model files, implementations, documentation, and associated materials, are proprietary intellectual property of the copyright holder, except for third-party materials explicitly identified otherwise.
+
+## 1. No License Granted
+
+No permission, licence, or other rights are granted to any person or organisation to:
+
+- Copy, reproduce, or redistribute the source code.
+- Modify, adapt, or create derivative works.
+- Use the code in academic, research, or commercial projects.
+- Distribute, sublicense, sell, or commercially exploit any part of this repository.
+- Incorporate the code into other software, products, or services.
+
+Any such use requires prior written permission from the copyright holder.
+
+## 2. Viewing and Access
+
+The repository may be publicly accessible for viewing and informational purposes.
+
+Public availability does not constitute permission to reuse, modify, reproduce, or distribute its contents.
+
+Access through GitHub remains subject to GitHub's applicable Terms of Service.
+
+## 3. Intellectual Property Rights
+
+All rights, title, and interest in the original materials remain with the copyright holder, subject to applicable third-party rights.
+
+No patent licence or permission to practise any patentable invention is granted under this notice.
+
+## 4. Third-Party Materials
+
+ROS 2, Gazebo, OpenCV, NumPy, cv_bridge and other libraries and dependencies remain subject to their respective licences and terms of use.
+
+The files `src/sar_image_enhancement/test/test_copyright.py`, `test_flake8.py` and `test_pep257.py` are standard ROS 2 package template files, copyright Open Source Robotics Foundation, Inc., licensed under the Apache License 2.0. They are not claimed by the copyright holder.
+
+This notice does not override third-party intellectual property rights.
+
+## 5. Permission Requests
+
+Requests for academic, research, commercial, or other permissions must be submitted to the copyright holder in writing.
+
+**Copyright Holder:** Mrityunjay Tiwari
+
+**Contact:** mrityunjay.tiwari.sci@gmail.com
+
+## 6. Disclaimer
+
+The repository and its contents are provided for informational purposes without warranties of any kind, to the maximum extent permitted by applicable law.
