@@ -149,4 +149,4 @@ The permanent repository identifier will be added after the public release is cr
 
 ## License
 
-A license will be specified with the public release.
+Copyright © 2026 Mrityunjay Tiwari. All Rights Reserved. See [LICENSE](LICENSE).
